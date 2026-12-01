@@ -9,7 +9,7 @@
 
 </div>
 
-A visual theme editor for Saucebase: colours, fonts, radius and shadows, with live preview.
+A Laravel visual theme editor for Saucebase: colours, fonts, radius and shadows, with live preview, on Vue or React.
 
 A module for [Saucebase](https://github.com/saucebase-dev/saucebase), the AI-ready Laravel SaaS kit. Modules are Composer packages you add to a Saucebase app; once installed, the code is yours to change.
 
