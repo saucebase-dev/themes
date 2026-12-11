@@ -18,7 +18,7 @@ class ThemesConfigTest extends TestCase
     {
         parent::setUp();
         $this->storageDir = storage_path('app/themes');
-        config(['themes.writable' => true]);
+        config(['themes.enabled' => true, 'themes.writable' => true]);
 
         app()->bind(ProjectConfig::class, fn () => new class extends ProjectConfig
         {

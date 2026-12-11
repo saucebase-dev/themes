@@ -139,7 +139,7 @@ documentElement inline styles  ← set by applyThemeVars() when a theme is activ
 | `src/Console/Commands/ApplyThemeCommand.php` | CLI wrapper around `applyToCss()` |
 | `src/Http/Controllers/ThemesController.php` | store / update / destroy presets, apply |
 | `src/Http/Requests/ApplyThemeRequest.php` | `cssVars` rules: size caps, keys `[a-z0-9-]`, values without `;{}\`, `/*` `*/`, `url(`, `image-set(` (they end up in theme.css); `SaveThemeRequest` extends it |
-| `src/Http/Middleware/EnsureThemesWritable.php` | 404 on every write (presets and Set as default) unless `themes.writable` |
+| `src/Http/Middleware/EnsureThemesWritable.php` | 404 on every write (presets and Set as default) unless `themes.enabled` and `themes.writable` are both on |
 | `src/Providers/ThemesServiceProvider.php` | Shares the `themes` Inertia prop |
 | `src/Filament/…`, `src/Admin/AdminTheme.php`, `src/Settings/AdminThemeSettings.php` | Filament admin theme |
 | `resources/js/lib/fields.ts` | `themeFields()`: every editable field with type, vars, constraints |
@@ -245,7 +245,7 @@ THEMES_ENABLED=   # show the ThemePanel — default: on in local only
 THEMES_WRITABLE=  # allow save/update/delete of presets and Set as default — default: on in local only
 ```
 
-Owners may opt in outside local (e.g. a demo shows the panel with writes off). With `writable` off the write routes return 404 and the panel hides Save and Set as default (`themes.canSave`). The write routes are `themes.store`, `themes.update`, `themes.destroy` and `themes.apply` (Set as default, which rewrites `theme.css`, a source file: keep `writable` off in production). The E2E suite turns `enabled` and `writable` on per test with `laravel.config()`. All are throttled (30/min) and `cssVars` is capped (100 keys per section, 255 chars per value).
+Owners may opt in outside local (e.g. a demo shows the panel with writes off). With `enabled` or `writable` off the write routes return 404 and the panel hides Save and Set as default (`themes.canSave`). The write routes are `themes.store`, `themes.update`, `themes.destroy` and `themes.apply` (Set as default, which rewrites `theme.css`, a source file: keep `writable` off in production). The E2E suite turns `enabled` and `writable` on per test with `laravel.config()`. All are throttled (30/min) and `cssVars` is capped (100 keys per section, 255 chars per value).
 
 ---
 

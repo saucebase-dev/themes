@@ -74,9 +74,23 @@ class ThemesAccessTest extends TestCase
         $this->assertFileExists($this->storageDir.'/test-access.json');
     }
 
+    public function test_write_routes_do_not_exist_when_themes_are_disabled(): void
+    {
+        config(['themes.enabled' => false, 'themes.writable' => true]);
+        $this->createUserTheme();
+
+        $this->postJson(route('themes.store'), $this->payload('test-new'))->assertNotFound();
+        $this->putJson(route('themes.update', ['name' => 'test-access']), $this->payload())->assertNotFound();
+        $this->deleteJson(route('themes.destroy', ['name' => 'test-access']))->assertNotFound();
+        $this->postJson(route('themes.apply'), ['name' => 'test-access'])->assertNotFound();
+
+        $this->assertFileDoesNotExist($this->storageDir.'/test-new.json');
+        $this->assertFileExists($this->storageDir.'/test-access.json');
+    }
+
     public function test_write_routes_work_when_writable(): void
     {
-        config(['themes.writable' => true]);
+        config(['themes.enabled' => true, 'themes.writable' => true]);
 
         $this->postJson(route('themes.store'), $this->payload())->assertOk();
         $this->putJson(route('themes.update', ['name' => 'test-access']), $this->payload())->assertOk();
@@ -85,7 +99,7 @@ class ThemesAccessTest extends TestCase
 
     public function test_update_and_destroy_are_throttled(): void
     {
-        config(['themes.writable' => true]);
+        config(['themes.enabled' => true, 'themes.writable' => true]);
 
         for ($i = 0; $i < 30; $i++) {
             $this->deleteJson(route('themes.destroy', ['name' => 'test-missing']));
@@ -97,7 +111,7 @@ class ThemesAccessTest extends TestCase
 
     public function test_oversized_css_vars_are_rejected(): void
     {
-        config(['themes.writable' => true]);
+        config(['themes.enabled' => true, 'themes.writable' => true]);
         $payload = $this->payload();
         $payload['cssVars']['light'] = array_fill_keys(array_map(fn ($i) => "var-{$i}", range(1, 101)), 'red');
         $payload['cssVars']['dark'] = ['primary' => str_repeat('a', 256)];
@@ -112,7 +126,7 @@ class ThemesAccessTest extends TestCase
         config(['themes.enabled' => true, 'themes.writable' => false]);
         $this->get('/')->assertInertia(fn ($page) => $page->where('themes.canSave', false));
 
-        config(['themes.writable' => true]);
+        config(['themes.enabled' => true, 'themes.writable' => true]);
         $this->get('/')->assertInertia(fn ($page) => $page->where('themes.canSave', true));
     }
 }
