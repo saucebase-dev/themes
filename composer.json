@@ -23,7 +23,7 @@
     "google-fonts",
     "color-picker"
   ],
-  "homepage": "https://saucebase-dev.github.io/docs/modules/themes/",
+  "homepage": "https://docs.saucebase.dev/modules/themes/",
   "type": "saucebase-module",
   "license": "MIT",
   "version": "v3.7.1",

@@ -62,7 +62,7 @@ class ThemesApplyTest extends TestCase
     /** Laravel only skips the CSRF check in the `testing` environment, so it's off here explicitly. */
     private function allowWrites(): void
     {
-        config(['themes.writable' => true]);
+        config(['themes.enabled' => true, 'themes.writable' => true]);
         $this->withoutMiddleware(PreventRequestForgery::class);
     }
 
@@ -133,7 +133,7 @@ class ThemesApplyTest extends TestCase
         $this->postJson(route('themes.apply'), $this->payload())->assertNotFound();
         $this->assertSame($this->originalCss, file_get_contents($this->themeCssPath));
 
-        config(['themes.writable' => true]);
+        config(['themes.enabled' => true, 'themes.writable' => true]);
         $this->postJson(route('themes.apply'), $this->payload())->assertOk();
     }
 

@@ -9,6 +9,9 @@
 
 </div>
 
+> [!TIP]
+> **Full documentation:** [docs.saucebase.dev/modules/themes](https://docs.saucebase.dev/modules/themes/)
+
 A Laravel visual theme editor for Saucebase: colours, fonts, radius and shadows, with live preview, on Vue or React.
 
 A module for [Saucebase](https://github.com/saucebase-dev/saucebase), the AI-ready Laravel SaaS kit. Modules are Composer packages you add to a Saucebase app; once installed, the code is yours to change.
@@ -19,7 +22,7 @@ A module for [Saucebase](https://github.com/saucebase-dev/saucebase), the AI-rea
 - **Built-in themes**, ready to use or start from
 - **Light and dark mode** in every theme
 - **Colour picker** with the Tailwind palette and an eyedropper
-- **Google Fonts**, loaded on demand
+- **Google Fonts**, loaded on demand while you edit
 - **Shadow and radius scales** computed from a few base values
 - **Save your own themes** as JSON files
 - **Set as default**: bake a theme into `resources/css/theme.css` from the editor or with `php artisan saucebase:theme:apply <theme>`
@@ -43,7 +46,9 @@ php artisan saucebase:module-install themes
 npm install && npm run build
 ```
 
-Open any page and use the palette button to open the editor. When you're happy with a theme, **Set as default** and commit `resources/css/theme.css`.
+Open any page and use the palette button to open the editor. When you're happy with a theme, **Set as default** on your machine and commit `resources/css/theme.css` and `modules/themes/resources/themes/default.json`. Don't apply themes on the server: saved themes live in `storage/app/themes/`, which git ignores.
+
+`theme.css` only names the font. Your app ships Outfit, Source Serif 4 and JetBrains Mono in `resources/css/app.css`; if your theme uses another Google font, add it there the same way, or users see a fallback font.
 
 ## Configuration
 
@@ -54,7 +59,10 @@ THEMES_ENABLED=true
 THEMES_WRITABLE=false
 ```
 
-`THEMES_ENABLED` shows the editor; `THEMES_WRITABLE` lets it save themes. On a public site, leave writing off: visitors' edits then stay in their own browser.
+`THEMES_ENABLED` shows the editor. `THEMES_WRITABLE` lets it save and delete themes and use **Set as default**; it works only while `THEMES_ENABLED` is on too, otherwise those routes return 404. The values above suit a public demo: visitors' edits stay in their own browser.
+
+> [!WARNING]
+> Keep `THEMES_WRITABLE` off on any server the public can reach. With both flags on, anyone can call the save routes and rewrite `theme.css`; the routes don't check who is signed in.
 
 The admin panel theme is under **Settings → Admin theme**.
 
