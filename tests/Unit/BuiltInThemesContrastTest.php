@@ -81,7 +81,8 @@ class BuiltInThemesContrastTest extends TestCase
             $ratio = self::contrast($fg, $bg);
 
             if ($ratio < $minimum) {
-                $failures[] = sprintf('%s%s on %s: %.2f < %.1f', $text, $opacity ? '/'.($opacity * 100) : '', $background, $ratio, $minimum);
+                $at = $opacity ? '/'.($opacity * 100) : '';
+                $failures[] = sprintf('%s%s on %s: %.2f < %.1f', $text, $at, $background, $ratio, $minimum);
             }
         }
 
