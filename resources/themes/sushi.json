@@ -90,7 +90,7 @@
             "popover-foreground": "oklch(0.97 0.008 90)",
             "primary": "oklch(0.62 0.18 165)",
             "primary-foreground": "oklch(0.14 0.030 170)",
-            "secondary": "oklch(0.65 0.18 22)",
+            "secondary": "oklch(0.7400 0.18 22)",
             "secondary-foreground": "oklch(0.14 0.030 170)",
             "muted": "oklch(0.22 0.030 168)",
             "muted-foreground": "oklch(0.62 0.06 160)",
