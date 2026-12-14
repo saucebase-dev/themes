@@ -15,7 +15,11 @@ class BuiltInThemesContrastTest extends TestCase
 {
     private const THEMES = ['beetroot', 'coffee', 'default', 'lollipop', 'mango', 'sushi', 'tomato'];
 
-    /** [text, background, minimum ratio, text opacity]. */
+    /**
+     * [text, background, minimum ratio, only in this mode]. Written like the classes components use:
+     * `destructive/90` is that colour at 90%, `input/30 over card` is input at 30% laid over card,
+     * and `#fff` is a literal colour.
+     */
     private const PAIRS = [
         ['foreground', 'background', 4.5],
         ['foreground', 'card', 4.5],
@@ -27,10 +31,10 @@ class BuiltInThemesContrastTest extends TestCase
         ['popover-foreground', 'popover', 4.5],
         ['sidebar-foreground', 'sidebar', 4.5],
         // The sidebar group label: text-sidebar-foreground/70.
-        ['sidebar-foreground', 'sidebar', 4.5, 0.7],
+        ['sidebar-foreground/70', 'sidebar', 4.5],
         ['primary-foreground', 'primary', 4.5],
         // The dashboard's welcome card: text-primary-foreground/80 on bg-primary.
-        ['primary-foreground', 'primary', 4.5, 0.8],
+        ['primary-foreground/80', 'primary', 4.5],
         // Links: text-primary, on the page and on cards (the login form).
         ['primary', 'background', 4.5],
         ['primary', 'card', 4.5],
@@ -43,8 +47,27 @@ class BuiltInThemesContrastTest extends TestCase
         ['muted-foreground', 'card', 4.5],
         ['muted-foreground', 'muted', 4.5],
         ['muted-foreground', 'sidebar', 4.5],
-        // Field errors: text-destructive.
+        // Field errors and the invalid field's label: text-destructive, on the page and in cards.
         ['destructive', 'background', 4.5],
+        ['destructive', 'card', 4.5],
+        // The destructive Alert: text-destructive on bg-card, its description at /90.
+        ['destructive/90', 'card', 4.5],
+        // Inputs, textareas, input groups and select triggers fill with dark:bg-input/30 (light mode
+        // has no fill). Their placeholder and addons are muted, typed text is foreground, and an
+        // invalid field's text is destructive.
+        ['foreground', 'input/30 over background', 4.5, 'dark'],
+        ['foreground', 'input/30 over card', 4.5, 'dark'],
+        ['muted-foreground', 'input/30 over background', 4.5, 'dark'],
+        ['muted-foreground', 'input/30 over card', 4.5, 'dark'],
+        ['destructive', 'input/30 over background', 4.5, 'dark'],
+        ['destructive', 'input/30 over card', 4.5, 'dark'],
+        // A select trigger inside an input group (the AI chat input): one input/30 fill over another.
+        ['muted-foreground', 'input/30 over input/30 over background', 4.5, 'dark'],
+        // The destructive Button: text-white on bg-destructive, dimmed to dark:bg-destructive/60 in dark
+        // mode, on the page and in cards (Delete account).
+        ['#fff', 'destructive', 4.5, 'light'],
+        ['#fff', 'destructive/60 over background', 4.5, 'dark'],
+        ['#fff', 'destructive/60 over card', 4.5, 'dark'],
         ['ring', 'background', 3.0],
         ['input', 'background', 3.0],
     ];
@@ -75,14 +98,16 @@ class BuiltInThemesContrastTest extends TestCase
 
         $failures = [];
         foreach (self::PAIRS as $pair) {
-            [$text, $background, $minimum, $opacity] = $pair + [3 => null];
-            $bg = self::toRgb($vars[$background]);
-            $fg = self::blend(self::toRgb($vars[$text]), $bg, $opacity ?? 1.0);
-            $ratio = self::contrast($fg, $bg);
+            [$text, $background, $minimum, $only] = $pair + [3 => null];
+            if ($only !== null && $only !== $mode) {
+                continue;
+            }
+
+            $bg = self::paint($background, $vars);
+            $ratio = self::contrast(self::paint("{$text} over {$background}", $vars), $bg);
 
             if ($ratio < $minimum) {
-                $at = $opacity ? '/'.($opacity * 100) : '';
-                $failures[] = sprintf('%s%s on %s: %.2f < %.1f', $text, $at, $background, $ratio, $minimum);
+                $failures[] = sprintf('%s on %s: %.2f < %.1f', $text, $background, $ratio, $minimum);
             }
         }
 
@@ -96,6 +121,10 @@ class BuiltInThemesContrastTest extends TestCase
         $this->assertEqualsWithDelta([1.0, 0.0, 0.0], self::toRgb('#f00'), 0.001);
         $this->assertEqualsWithDelta([0.0, 0.5, 0.0], self::toRgb('hsl(120 100% 25%)'), 0.001);
         $this->assertEqualsWithDelta(21.0, self::contrast([0, 0, 0], [1, 1, 1]), 0.001);
+        $vars = ['white' => '#fff', 'black' => '#000'];
+        $this->assertEqualsWithDelta([0.3, 0.3, 0.3], self::paint('white/30 over black', $vars), 0.001);
+        $twice = self::paint('white/30 over white/30 over black', $vars);
+        $this->assertEqualsWithDelta([0.51, 0.51, 0.51], $twice, 0.001);
     }
 
     private static function dir(): string
@@ -151,6 +180,25 @@ class BuiltInThemesContrastTest extends TestCase
 
             return $v <= 0.0031308 ? 12.92 * $v : 1.055 * $v ** (1 / 2.4) - 0.055;
         }, $linear);
+    }
+
+    /**
+     * The colour a stack of layers shows, top first: `input/30 over card` is input at 30% laid over card.
+     * Layers mix in sRGB, as browsers do.
+     *
+     * @param  array<string, string>  $vars
+     * @return array{float, float, float}
+     */
+    private static function paint(string $layers, array $vars): array
+    {
+        $rgb = null;
+        foreach (array_reverse(explode(' over ', $layers)) as $layer) {
+            [$name, $percent] = explode('/', $layer) + [1 => '100'];
+            $color = self::toRgb(str_starts_with($name, '#') ? $name : $vars[$name]);
+            $rgb = $rgb === null ? $color : self::blend($color, $rgb, (int) $percent / 100);
+        }
+
+        return $rgb;
     }
 
     /** Text drawn at an opacity over its background, mixed in sRGB as browsers do. */

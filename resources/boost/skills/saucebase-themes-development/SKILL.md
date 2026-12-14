@@ -22,7 +22,7 @@ A developer-facing visual theming system for Saucebase. Lets the SaaS owner desi
 
 ## Features
 
-- Seven built-in themes, each WCAG AA in light and dark: `default` (the Saucebase site theme), beetroot, coffee, lollipop, mango, sushi, tomato. `tests/Unit/BuiltInThemesContrastTest.php` checks the set and the contrast pairs (text 4.5:1, `ring` and `input` 3:1 on `background`). A failing pair is fixed by moving lightness, not hue. On a light fill in dark mode, the `*-foreground` is the theme's own dark `background`
+- Seven built-in themes, each WCAG AA in light and dark: `default` (the Saucebase site theme), beetroot, coffee, lollipop, mango, sushi, tomato. `tests/Unit/BuiltInThemesContrastTest.php` checks the set and the contrast pairs (text 4.5:1, `ring` and `input` 3:1 on `background`), including what core's components render: `dark:bg-input/30` fills under placeholders, addons and invalid text, the destructive Alert and Button, and `/NN` text. Because `--input` is both the 3:1 border and the dark fill, it stays at its 3:1 minimum and the text on it lightens instead. A failing pair is fixed by moving lightness, not hue. On a light fill in dark mode, the `*-foreground` is the theme's own dark `background`
 - Live visual editor (ThemePanel): colour pickers, fonts, shadow & radius sliders
 - Light/dark: each theme defines both modes; per-field cross-mode sync (link toggle)
 - Shadow, radius and tracking scales computed from single base vars (see below)
