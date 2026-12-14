@@ -97,9 +97,9 @@ test.describe('Theme panel', () => {
         await page.getByTestId('theme-panel-trigger').click();
         await page.getByTestId('theme-picker-trigger').click();
 
-        await page.getByTestId('theme-search').fill('tang');
+        await page.getByTestId('theme-search').fill('mang');
 
-        await expect(page.getByTestId('theme-option-tangerine')).toBeVisible();
+        await expect(page.getByTestId('theme-option-mango')).toBeVisible();
         await expect(page.getByTestId('theme-option-coffee')).not.toBeVisible();
     });
 
@@ -181,11 +181,11 @@ test.describe('Theme panel', () => {
         await page.getByTestId('group-shape').click();
 
         const radiusInput = page.getByTestId('slider-input-radius');
-        await radiusInput.fill('0.5');
+        await radiusInput.fill('0.75');
         await radiusInput.press('Tab');
 
         const cssVar = await getCssVar(page, '--radius');
-        expect(cssVar).toBe('0.5rem');
+        expect(cssVar).toBe('0.75rem');
     });
 
     test('font picker updates CSS custom property live', async ({ page }) => {

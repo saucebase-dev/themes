@@ -19,7 +19,7 @@ A module for [Saucebase](https://github.com/saucebase-dev/saucebase), the AI-rea
 ## Features
 
 - **Theme editor**: a side panel on every page with a live preview
-- **Built-in themes**, ready to use or start from
+- **Seven built-in themes**, ready to use or start from: Default, Beetroot, Coffee, Lollipop, Mango, Sushi and Tomato, each passing WCAG AA contrast
 - **Light and dark mode** in every theme
 - **Colour picker** with the Tailwind palette and an eyedropper
 - **Google Fonts**, loaded on demand while you edit

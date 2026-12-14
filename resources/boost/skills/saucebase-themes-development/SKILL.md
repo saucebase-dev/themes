@@ -22,7 +22,7 @@ A developer-facing visual theming system for Saucebase. Lets the SaaS owner desi
 
 ## Features
 
-- Built-in themes (`default` + food-named: beetroot, coffee, kiwi, etc.)
+- Seven built-in themes, each WCAG AA in light and dark: `default` (the Saucebase site theme), beetroot, coffee, lollipop, mango, sushi, tomato. `tests/Unit/BuiltInThemesContrastTest.php` checks the set and the contrast pairs (text 4.5:1, `ring` and `input` 3:1 on `background`). A failing pair is fixed by moving lightness, not hue. On a light fill in dark mode, the `*-foreground` is the theme's own dark `background`
 - Live visual editor (ThemePanel): colour pickers, fonts, shadow & radius sliders
 - Light/dark: each theme defines both modes; per-field cross-mode sync (link toggle)
 - Shadow, radius and tracking scales computed from single base vars (see below)
@@ -68,7 +68,8 @@ ThemePanel            ←  previews via inline CSS var overrides (applyThemeVars
 
 `saucebase:theme:apply {id}` calls the same `ThemeService::applyToCss()` (it does not touch `default.json`).
 
-The panel writes font names quoted and both modes' shadow scales, and `default.json` and core's
+The panel writes font names quoted (a family left unchanged keeps its stored stack, so the default's
+`"Outfit Fallback"` face survives) and both modes' shadow scales, and `default.json` and core's
 `theme.css` ship in that same form, so applying the default over itself would change nothing. The
 button is disabled then (default selected, no edits) and the route answers 422. `panel.test.ts`
 fails if the shipped default stops matching what the panel writes.
@@ -270,6 +271,7 @@ npx playwright test --project="@themes*"                                 # E2E
 - `tests/Feature/ThemesApplyTest.php`: Set as default (`themes.writable`, theme.css + default.json + backup)
 - `tests/Feature/ThemesAccessTest.php`: `enabled`/`writable` flags, throttling, payload caps
 - `tests/Feature/ThemesControllerTest.php`, `ThemesConfigTest.php`: preset CRUD, shared props
+- `tests/Unit/BuiltInThemesContrastTest.php`: the seven built-in themes, WCAG AA pairs in light and dark (no app needed)
 - `tests/Feature/ApplyThemeCommandTest.php`: CSS patching via the command
 - `tests/Feature/AdminTheme*Test.php`: Filament admin theme
 - `resources/js/lib/*.test.ts`: colour maths, fields, theme vars, panel payload, Tailwind palette

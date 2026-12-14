@@ -192,9 +192,13 @@ export function themeToJson(input: {
             if (field.perMode) writePerMode(field, value);
             else writeTheme(field, value);
         } else if (field.type === 'font') {
+            // An unchanged family keeps its stored stack, e.g. a size-matched fallback face.
+            const stored = base?.light?.[field.vars[0]];
             writeTheme(
                 field,
-                `"${field.value}", ${fontFallback(field.vars[0])}`,
+                stored && parseFontName(stored) === field.value
+                    ? stored
+                    : `"${field.value}", ${fontFallback(field.vars[0])}`,
             );
         } else {
             writeTheme(field, field.value);

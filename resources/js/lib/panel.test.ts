@@ -78,6 +78,23 @@ describe('themeToJson', () => {
         expect(json.description).toBe('');
     });
 
+    // The default names a size-matched fallback face ("Outfit Fallback") that only fits its own font.
+    it('keeps a font stack while its family is unchanged, and writes a new one for another family', () => {
+        const stack = '"Outfit", "Outfit Fallback", sans-serif';
+        const withFont = { light: { '--font-sans': stack }, dark: { '--font-sans': stack } };
+        const write = (family: string) =>
+            themeToJson({
+                fields: fieldsWith({ 'font-sans': family }),
+                synced: {},
+                isDark: false,
+                base: withFont,
+                name: 'x',
+            }).cssVars.theme['font-sans'];
+
+        expect(write('Outfit')).toBe(stack);
+        expect(write('Inter')).toBe('"Inter", sans-serif');
+    });
+
     it('writes an edited colour to the current mode and keeps the other mode from the base theme', () => {
         const { cssVars } = themeToJson({
             fields: fieldsWith({ primary: '#ff0000' }),

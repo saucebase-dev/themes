@@ -57,7 +57,7 @@ class AdminThemeSettingsPageTest extends TestCase
 
         Livewire::test(AdminThemeSettingsPage::class)->assertFormSet(['palette' => 'default']);
 
-        $key = 'kiwi';
+        $key = 'mango';
         $settings->primary = AdminThemeSettingsPage::presets()[$key]['primary'];
         $settings->gray = AdminThemeSettingsPage::presets()[$key]['gray'];
         $settings->save();
@@ -78,7 +78,7 @@ class AdminThemeSettingsPageTest extends TestCase
         $this->assertSame('Coffee', $presets['coffee']['label']);
         $this->assertSame('oklch(0.50 0.08 43)', $presets['coffee']['primary']);
         $this->assertSame('oklch(0.92 0.030 78)', $presets['coffee']['gray']);
-        $this->assertArrayHasKey('kiwi', $presets);
+        $this->assertArrayHasKey('mango', $presets);
         // The app's default theme can't take `default`, the page's no-colour option.
         $this->assertSame('App default', $presets['app-default']['label']);
         $this->assertArrayNotHasKey('default', $presets);
