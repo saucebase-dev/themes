@@ -103,6 +103,10 @@ const canSave = computed(() => page.props?.themes?.canSave === true);
 const themes = computed<Theme[]>(() => page.props?.themes?.items ?? []);
 const fontOptions = computed<Record<string, Font[]>>(() => ({
     'font-sans': page.props?.themes?.fonts?.sans ?? [],
+    'font-heading': [
+        ...(page.props?.themes?.fonts?.sans ?? []),
+        ...(page.props?.themes?.fonts?.serif ?? []),
+    ],
     'font-serif': page.props?.themes?.fonts?.serif ?? [],
     'font-mono': page.props?.themes?.fonts?.mono ?? [],
 }));

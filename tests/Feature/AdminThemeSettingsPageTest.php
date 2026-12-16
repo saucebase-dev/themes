@@ -34,8 +34,8 @@ class AdminThemeSettingsPageTest extends TestCase
     public function test_picking_a_palette_saves_its_colours(): void
     {
         $this->actingAsAdmin();
-        $preset = AdminThemeSettingsPage::presets()['coffee'];
-        $key = 'coffee';
+        $preset = AdminThemeSettingsPage::presets()['clay'];
+        $key = 'clay';
 
         Livewire::test(AdminThemeSettingsPage::class)
             ->fillForm(['palette' => $key])
@@ -57,7 +57,7 @@ class AdminThemeSettingsPageTest extends TestCase
 
         Livewire::test(AdminThemeSettingsPage::class)->assertFormSet(['palette' => 'default']);
 
-        $key = 'kiwi';
+        $key = 'ocean';
         $settings->primary = AdminThemeSettingsPage::presets()[$key]['primary'];
         $settings->gray = AdminThemeSettingsPage::presets()[$key]['gray'];
         $settings->save();
@@ -75,10 +75,10 @@ class AdminThemeSettingsPageTest extends TestCase
     {
         $presets = AdminThemeSettingsPage::presets();
 
-        $this->assertSame('Coffee', $presets['coffee']['label']);
-        $this->assertSame('oklch(0.50 0.08 43)', $presets['coffee']['primary']);
-        $this->assertSame('oklch(0.92 0.030 78)', $presets['coffee']['gray']);
-        $this->assertArrayHasKey('kiwi', $presets);
+        $this->assertSame('Clay', $presets['clay']['label']);
+        $this->assertSame('oklch(0.5579 0.1359 40.1523)', $presets['clay']['primary']);
+        $this->assertSame('oklch(0.9663 0.0080 98.8792)', $presets['clay']['gray']);
+        $this->assertArrayHasKey('ocean', $presets);
         // The app's default theme can't take `default`, the page's no-colour option.
         $this->assertSame('App default', $presets['app-default']['label']);
         $this->assertArrayNotHasKey('default', $presets);

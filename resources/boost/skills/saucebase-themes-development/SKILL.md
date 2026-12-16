@@ -22,7 +22,7 @@ A developer-facing visual theming system for Saucebase. Lets the SaaS owner desi
 
 ## Features
 
-- Built-in themes (`default` + food-named: beetroot, coffee, kiwi, etc.)
+- Built-in themes: `default` and six named by their look (clay, coral, graphite, mint, ocean, paper); `built-in-themes.test.ts` checks the set and their contrast
 - Live visual editor (ThemePanel): colour pickers, fonts, shadow & radius sliders
 - Light/dark: each theme defines both modes; per-field cross-mode sync (link toggle)
 - Shadow, radius and tracking scales computed from single base vars (see below)

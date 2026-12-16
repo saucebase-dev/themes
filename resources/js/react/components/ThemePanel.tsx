@@ -153,6 +153,10 @@ export default function ThemePanel() {
     const canSave = themesProp?.canSave === true;
     const fontOptions: Record<string, Font[]> = {
         'font-sans': themesProp?.fonts?.sans ?? [],
+        'font-heading': [
+            ...(themesProp?.fonts?.sans ?? []),
+            ...(themesProp?.fonts?.serif ?? []),
+        ],
         'font-serif': themesProp?.fonts?.serif ?? [],
         'font-mono': themesProp?.fonts?.mono ?? [],
     };
