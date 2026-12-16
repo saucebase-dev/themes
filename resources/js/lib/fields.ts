@@ -149,6 +149,55 @@ export const themeFields = (
             vars: ['--destructive'],
             group: SEMANTIC_GROUP,
         },
+        {
+            key: 'success',
+            label: trans('Success'),
+            type: 'color',
+            vars: ['--success'],
+            group: SEMANTIC_GROUP,
+        },
+        {
+            key: 'success-foreground',
+            label: trans('Success FG'),
+            type: 'color',
+            vars: ['--success-foreground'],
+            group: SEMANTIC_GROUP,
+        },
+        {
+            key: 'warning',
+            label: trans('Warning'),
+            type: 'color',
+            vars: ['--warning'],
+            group: SEMANTIC_GROUP,
+        },
+        {
+            key: 'warning-foreground',
+            label: trans('Warning FG'),
+            type: 'color',
+            vars: ['--warning-foreground'],
+            group: SEMANTIC_GROUP,
+        },
+        {
+            key: 'info',
+            label: trans('Info'),
+            type: 'color',
+            vars: ['--info'],
+            group: SEMANTIC_GROUP,
+        },
+        {
+            key: 'info-foreground',
+            label: trans('Info FG'),
+            type: 'color',
+            vars: ['--info-foreground'],
+            group: SEMANTIC_GROUP,
+        },
+        {
+            key: 'link',
+            label: trans('Link'),
+            type: 'color',
+            vars: ['--link'],
+            group: SEMANTIC_GROUP,
+        },
 
         // ── Typography ─────────────────────────────────────────────────────────────
         {
@@ -170,6 +219,13 @@ export const themeFields = (
             label: trans('Sans'),
             type: 'font',
             vars: ['--font-sans'],
+            group: TYPOGRAPHY_GROUP,
+        },
+        {
+            key: 'font-heading',
+            label: trans('Headings'),
+            type: 'font',
+            vars: ['--font-heading'],
             group: TYPOGRAPHY_GROUP,
         },
         {
@@ -201,6 +257,13 @@ export const themeFields = (
             label: trans('Border'),
             type: 'color',
             vars: ['--border'],
+            group: FOCUS_GROUP,
+        },
+        {
+            key: 'border-strong',
+            label: trans('Strong Border'),
+            type: 'color',
+            vars: ['--border-strong'],
             group: FOCUS_GROUP,
         },
         {

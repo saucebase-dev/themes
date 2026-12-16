@@ -16,6 +16,24 @@ describe('themeFields', () => {
         }
     });
 
+    it('edits the tokens every theme sets: statuses, link, strong border, heading font', () => {
+        const keys = fields.map((f) => f.key);
+
+        for (const key of [
+            'success',
+            'success-foreground',
+            'warning',
+            'warning-foreground',
+            'info',
+            'info-foreground',
+            'link',
+            'border-strong',
+            'font-heading',
+        ]) {
+            expect(keys, key).toContain(key);
+        }
+    });
+
     it('marks only shadow opacity as a per-mode unit', () => {
         expect(fields.filter((f) => f.perMode).map((f) => f.key)).toEqual([
             'shadow-opacity',
