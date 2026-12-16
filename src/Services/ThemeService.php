@@ -15,7 +15,7 @@ class ThemeService
     /**
      * Get the file path for a user-defined theme JSON file based on the given filename.
      *
-     * @param  string  $filename  The name of the theme file (without extension, e.g. "blueberry")
+     * @param  string  $filename  The name of the theme file (without extension, e.g. "ocean")
      * @return string The full file path to the user theme JSON file
      */
     public static function getUserThemePath(string $filename): string
@@ -45,7 +45,7 @@ class ThemeService
     /**
      * Get the file path for a theme JSON file in the default themes directory based on the given filename.
      *
-     * @param  string  $filename  The name of the theme file (without extension, e.g. "blueberry")
+     * @param  string  $filename  The name of the theme file (without extension, e.g. "ocean")
      * @return string The full file path to the default theme JSON file
      */
     public static function getBundleThemePath(string $filename): string
@@ -56,7 +56,7 @@ class ThemeService
     /**
      * Check if a theme with the given name exists in either the user themes directory or the default themes directory.
      *
-     * @param  string  $name  The name of the theme to check (e.g. "blueberry")
+     * @param  string  $name  The name of the theme to check (e.g. "ocean")
      * @return bool True if the theme exists, false otherwise
      */
     public static function themeExists(string $name): bool

@@ -67,7 +67,7 @@ test.describe('Theme panel', () => {
     }) => {
         await page.getByTestId('theme-panel-trigger').click();
         await page.getByTestId('theme-picker-trigger').click();
-        await page.getByTestId('theme-option-coffee').click();
+        await page.getByTestId('theme-option-clay').click();
 
         // The theme is stored after the reveal transition, not on the click itself.
         await expect
@@ -77,19 +77,19 @@ test.describe('Theme panel', () => {
                     THEME_STORAGE_KEY,
                 ),
             )
-            .toBe('coffee');
+            .toBe('clay');
     });
 
     test('selected theme persists after page reload', async ({ page }) => {
         await page.getByTestId('theme-panel-trigger').click();
         await page.getByTestId('theme-picker-trigger').click();
-        await page.getByTestId('theme-option-coffee').click();
+        await page.getByTestId('theme-option-clay').click();
 
         await page.reload();
 
         await page.getByTestId('theme-panel-trigger').click();
         await expect(page.getByTestId('theme-picker-trigger')).toContainText(
-            'Coffee',
+            'Clay',
         );
     });
 
@@ -97,10 +97,10 @@ test.describe('Theme panel', () => {
         await page.getByTestId('theme-panel-trigger').click();
         await page.getByTestId('theme-picker-trigger').click();
 
-        await page.getByTestId('theme-search').fill('tang');
+        await page.getByTestId('theme-search').fill('oce');
 
-        await expect(page.getByTestId('theme-option-tangerine')).toBeVisible();
-        await expect(page.getByTestId('theme-option-coffee')).not.toBeVisible();
+        await expect(page.getByTestId('theme-option-ocean')).toBeVisible();
+        await expect(page.getByTestId('theme-option-clay')).not.toBeVisible();
     });
 
     test('reset button is disabled on default theme with no edits', async ({
@@ -115,7 +115,7 @@ test.describe('Theme panel', () => {
     }) => {
         await page.getByTestId('theme-panel-trigger').click();
         await page.getByTestId('theme-picker-trigger').click();
-        await page.getByTestId('theme-option-coffee').click();
+        await page.getByTestId('theme-option-clay').click();
 
         await expect(page.getByTestId('theme-panel-reset')).not.toBeDisabled();
 
@@ -439,7 +439,7 @@ test.describe('Theme panel actions', () => {
 
     test('confirm dialogs keep the panel open', async ({ page }) => {
         await openPanel(page);
-        await pickTheme(page, 'coffee');
+        await pickTheme(page, 'clay');
 
         await page.getByTestId('theme-panel-reset').click();
         await page.getByTestId('confirm-dialog-cancel').click();
@@ -479,21 +479,21 @@ test.describe('Set as default', () => {
         // The default theme, untouched: setting it would write the files it came from.
         await expect(page.getByTestId('theme-panel-apply')).toBeDisabled();
 
-        await pickTheme(page, 'coffee');
+        await pickTheme(page, 'clay');
         await expect(page.getByTestId('theme-panel-apply')).toBeEnabled();
     });
 
     test('makes the current theme the Default entry', async ({ page }) => {
         await openPanel(page);
-        await pickTheme(page, 'coffee');
-        const coffeePrimary = await page.evaluate(
+        await pickTheme(page, 'clay');
+        const clayPrimary = await page.evaluate(
             () =>
                 (
                     history.state.page.props.themes.items as {
                         id: string;
                         light: Record<string, string>;
                     }[]
-                ).find((t) => t.id === 'coffee')!.light['--primary'],
+                ).find((t) => t.id === 'clay')!.light['--primary'],
         );
 
         await page.getByTestId('theme-panel-apply').click();
@@ -504,16 +504,16 @@ test.describe('Set as default', () => {
             'Default',
         );
         await expect(page.getByTestId('theme-picker-trigger')).toBeVisible();
-        expect(await defaultPrimary(page)).toBe(coffeePrimary);
+        expect(await defaultPrimary(page)).toBe(clayPrimary);
 
         await page.reload();
-        expect(await defaultPrimary(page)).toBe(coffeePrimary);
+        expect(await defaultPrimary(page)).toBe(clayPrimary);
     });
 
     test('cancelling changes nothing', async ({ page }) => {
         await openPanel(page);
         const before = await defaultPrimary(page);
-        await pickTheme(page, 'coffee');
+        await pickTheme(page, 'clay');
 
         await page.getByTestId('theme-panel-apply').click();
         await page.getByTestId('confirm-dialog-cancel').click();

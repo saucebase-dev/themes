@@ -8,7 +8,7 @@ use RuntimeException;
 
 class ApplyThemeCommand extends Command
 {
-    protected $signature = 'saucebase:theme:apply {theme : The theme ID to apply (e.g. blueberry)}';
+    protected $signature = 'saucebase:theme:apply {theme : The theme ID to apply (e.g. ocean)}';
 
     protected $description = 'Apply a theme by patching its variables into theme.css';
 

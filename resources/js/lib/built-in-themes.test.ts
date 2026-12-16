@@ -1,5 +1,20 @@
 import { describe, expect, it } from 'vitest';
-import theme from '../../themes/default.json';
+
+interface ThemeJson {
+    name: string;
+    cssVars: {
+        theme: Record<string, string>;
+        light: Record<string, string>;
+        dark: Record<string, string>;
+    };
+}
+
+const themes = Object.values(
+    import.meta.glob<ThemeJson>('../../themes/*.json', {
+        eager: true,
+        import: 'default',
+    }),
+);
 
 type Rgb = [number, number, number];
 
@@ -28,9 +43,10 @@ function luminance([r, g, b]: Rgb): number {
 }
 
 function contrast(fg: string, bg: string): number {
-    const [hi, lo] = [luminance(oklchToLinear(fg)), luminance(oklchToLinear(bg))].sort(
-        (x, y) => y - x,
-    );
+    const [hi, lo] = [
+        luminance(oklchToLinear(fg)),
+        luminance(oklchToLinear(bg)),
+    ].sort((x, y) => y - x);
 
     return (hi + 0.05) / (lo + 0.05);
 }
@@ -65,23 +81,40 @@ const PAIRS: [string, string, number][] = [
     ['border-strong', 'background', 1.2],
 ];
 
-describe('the default theme', () => {
-    for (const mode of ['light', 'dark'] as const) {
-        const vars: Record<string, string> = theme.cssVars[mode];
-
-        it(`sets every colour token in ${mode} mode`, () => {
-            for (const [fg, bg] of PAIRS) {
-                expect(vars[fg], fg).toMatch(/^oklch\(/);
-                expect(vars[bg], bg).toMatch(/^oklch\(/);
-            }
-        });
-
-        it.each(PAIRS)(`${mode}: %s on %s reaches %s:1`, (fg, bg, min) => {
-            expect(contrast(vars[fg], vars[bg])).toBeGreaterThanOrEqual(min);
-        });
-    }
-
-    it('names a heading font', () => {
-        expect(theme.cssVars.theme['font-heading']).toBeTruthy();
-    });
+it('ships the default and six themes, each named by its look', () => {
+    expect(themes.map((theme) => theme.name).sort()).toEqual([
+        'clay',
+        'coral',
+        'default',
+        'graphite',
+        'mint',
+        'ocean',
+        'paper',
+    ]);
 });
+
+describe.each(themes.map((theme) => [theme.name, theme] as const))(
+    'the %s theme',
+    (_, theme) => {
+        for (const mode of ['light', 'dark'] as const) {
+            const vars: Record<string, string> = theme.cssVars[mode];
+
+            it(`sets every colour token in ${mode} mode`, () => {
+                for (const [fg, bg] of PAIRS) {
+                    expect(vars[fg], fg).toMatch(/^oklch\(/);
+                    expect(vars[bg], bg).toMatch(/^oklch\(/);
+                }
+            });
+
+            it.each(PAIRS)(`${mode}: %s on %s reaches %s:1`, (fg, bg, min) => {
+                expect(contrast(vars[fg], vars[bg])).toBeGreaterThanOrEqual(
+                    min,
+                );
+            });
+        }
+
+        it('names a heading font', () => {
+            expect(theme.cssVars.theme['font-heading']).toBeTruthy();
+        });
+    },
+);
