@@ -92,6 +92,20 @@ class AdminThemeTest extends TestCase
         $this->assertEqualsWithDelta($lightness(Color::Indigo[600]), $lightness($mango[600]), 0.001);
     }
 
+    /**
+     * Greys carry the secondary text (descriptions, labels, the sidebar), so they keep the
+     * lightness of Filament's own grey. On Indigo's curve that text fell under 4.5:1.
+     */
+    public function test_greys_keep_the_lightness_of_filaments_grey(): void
+    {
+        $lightness = fn (string $shade): float => sscanf($shade, 'oklch(%f')[0];
+        $gray = AdminTheme::palettes(['gray' => 'oklch(0.5165 0.0125 285.9549)'])['gray'];
+
+        foreach (Color::Zinc as $shade => $zinc) {
+            $this->assertEqualsWithDelta($lightness($zinc), $lightness($gray[$shade]), 0.001, "gray {$shade}");
+        }
+    }
+
     public function test_a_font_reaches_the_panel(): void
     {
         $this->saveSettings(['font' => 'Lexend']);
