@@ -4,6 +4,16 @@ import { themeFields } from './fields';
 describe('themeFields', () => {
     const fields = themeFields();
 
+    // A theme raises solid buttons on an edge this high; unset, they stay shadcn-flat.
+    it('edits the button edge in pixels, in the Shape group', () => {
+        const edge = fields.find((f) => f.key === 'button-edge');
+
+        expect(edge?.vars).toEqual(['--button-edge']);
+        expect(edge?.type).toBe('unit');
+        expect(edge?.props).toMatchObject({ min: 0, unit: 'px' });
+        expect(edge?.group?.name).toBe('Shape');
+    });
+
     it('gives every field a unique key and at least one CSS var', () => {
         const keys = fields.map((f) => f.key);
 
