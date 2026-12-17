@@ -62,7 +62,7 @@ class AdminTheme
         return collect($baseColors)
             ->only(self::COLORS)
             ->filter()
-            ->map(fn (string $color): array => self::generate($color))
+            ->map(fn (string $color, string $name): array => self::generate($color, $name === 'gray' ? Color::Zinc : Color::Indigo))
             ->all();
     }
 
@@ -71,22 +71,27 @@ class AdminTheme
      * hand-tuned Indigo. `generatePalette()` keeps only the hue, with a fixed vivid chroma
      * and a light 600, so a muted brown or a tinted grey came out vivid and buttons pale.
      * Each shade's chroma is Indigo's, scaled by how saturated the colour is against
-     * Indigo's 500.
+     * Indigo's 500. Greys take their lightness from `$curve`, Filament's grey for the
+     * `gray` palette: it carries the secondary text, which fell under 4.5:1 on Indigo's.
      *
+     * @param  array<int, string>  $curve  the palette whose shade lightness to keep
      * @return array<int, string>
      */
-    public static function generate(string $color): array
+    public static function generate(string $color, array $curve = Color::Indigo): array
     {
         [, $chroma, $hue] = self::oklch(Color::convertToOklch($color));
         [, $reference] = self::oklch(Color::Indigo[500]);
         // Capped so a loud colour stays usable.
         $scale = min($chroma / $reference, 1.5);
 
-        return array_map(function (string $shade) use ($scale, $hue): string {
-            [$lightness, $curve] = self::oklch($shade);
+        $steps = array_keys(Color::Indigo);
 
-            return sprintf('oklch(%s %s %s)', round($lightness, 4), round($curve * $scale, 4), round($hue, 4));
-        }, Color::Indigo);
+        return array_combine($steps, array_map(function (string $shade, int $step) use ($scale, $hue, $curve): string {
+            [, $shadeChroma] = self::oklch($shade);
+            [$lightness] = self::oklch($curve[$step]);
+
+            return sprintf('oklch(%s %s %s)', round($lightness, 4), round($shadeChroma * $scale, 4), round($hue, 4));
+        }, Color::Indigo, $steps));
     }
 
     /**

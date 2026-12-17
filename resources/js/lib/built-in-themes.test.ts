@@ -75,6 +75,8 @@ const PAIRS: [string, string, number][] = [
     ['info', 'card', TEXT],
     ['destructive', 'card', TEXT],
     ['sidebar-foreground', 'sidebar', TEXT],
+    // The icon of the sidebar's Admin link.
+    ['warning', 'sidebar', UI],
     ['sidebar-accent-foreground', 'sidebar-accent', TEXT],
     ['sidebar-primary-foreground', 'sidebar-primary', TEXT],
     ['ring', 'background', UI],
