@@ -50,3 +50,51 @@
     box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
     cursor: pointer;
 }
+
+/*
+ * Button edge. A theme sets --button-edge (e.g. 3px) and the solid buttons and outline stand
+ * on an edge that high, in a darker shade of their own colour; a press pushes them onto it.
+ * Unset, it is 0 and buttons look as shadcn ships them. The rule keys on the data-slot and
+ * data-variant shadcn's Button renders (Vue and React alike), so core's button stays as shadcn
+ * ships it. Ghost and link stay flat.
+ *
+ * The edge joins Tailwind's shadow variables instead of replacing box-shadow: shadcn draws the
+ * focus ring (ring-[3px]) and outline's shadow-xs with them, and both must stay. Unlayered, so
+ * it wins over the utilities layer; to turn it off for one button, set [--button-edge:0px].
+ */
+[data-slot='button'] {
+    --button-edge-y: var(--button-edge, 0px);
+}
+/* Vue's Button leaves data-variant off when no variant is passed; React writes `default`. */
+[data-slot='button']:is([data-variant='default'], :not([data-variant])) {
+    --button-edge-color: color-mix(in oklab, var(--primary), black 30%);
+}
+[data-slot='button'][data-variant='secondary'] {
+    --button-edge-color: color-mix(in oklab, var(--secondary), black 30%);
+}
+[data-slot='button'][data-variant='destructive'] {
+    --button-edge-color: color-mix(in oklab, var(--destructive), black 30%);
+}
+[data-slot='button'][data-variant='outline'] {
+    --button-edge-color: var(--border);
+}
+[data-slot='button']:is(
+    [data-variant='default'],
+    :not([data-variant]),
+    [data-variant='secondary'],
+    [data-variant='destructive'],
+    [data-variant='outline']
+) {
+    box-shadow:
+        0 var(--button-edge-y) 0 var(--button-edge-color),
+        var(--tw-inset-shadow, 0 0 #0000),
+        var(--tw-inset-ring-shadow, 0 0 #0000),
+        var(--tw-ring-offset-shadow, 0 0 #0000),
+        var(--tw-ring-shadow, 0 0 #0000),
+        var(--tw-shadow, 0 0 #0000);
+
+    &:active:not(:disabled) {
+        --button-edge-y: 0px;
+        translate: 0 var(--button-edge, 0px);
+    }
+}
