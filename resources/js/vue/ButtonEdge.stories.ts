@@ -3,10 +3,10 @@ import { Button } from '@/components/ui/button';
 import '@modules/themes/resources/css/app.css';
 import { expect, waitFor } from 'storybook/test';
 
-/** Every button variant in one row, under a wrapper that sets `--button-edge` or not. */
-const row = (edge?: string) => () => ({
+/** Every button variant in one row, under a wrapper that sets `--button-edge`. */
+const row = (edge: string) => () => ({
     components: { Button },
-    setup: () => ({ style: edge ? { '--button-edge': edge } : {} }),
+    setup: () => ({ style: { '--button-edge': edge } }),
     template: `
         <div class="flex flex-wrap gap-3 p-6" :style="style">
             <Button>Default</Button>
@@ -22,7 +22,7 @@ const row = (edge?: string) => () => ({
 /**
  * The button edge a theme can set: `--button-edge` raises the solid variants and outline on
  * an edge that high, in a darker shade of their own colour, and a press pushes them down
- * onto it. Unset, buttons stay as shadcn ships them. The rule lives in the themes module and
+ * onto it. At `0px`, buttons stay as shadcn ships them. The rule lives in the themes module and
  * keys on the `data-slot` and `data-variant` that shadcn's Button renders, so core's button
  * stays as shadcn ships it.
  */
@@ -62,9 +62,9 @@ export const Raised = meta.story({
     },
 });
 
-/** No theme sets it: buttons look as shadcn ships them, outline keeps its small shadow. */
+/** A theme set `--button-edge: 0px`: buttons look as shadcn ships them, outline keeps its small shadow. */
 export const Flat = meta.story({
-    render: row(),
+    render: row('0px'),
     play: async ({ canvas }) => {
         await expect(shadowOf(canvas, 'Default')).not.toMatch(/0px 3px 0px/);
         await waitFor(() =>
