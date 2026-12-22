@@ -19,6 +19,7 @@
             "font-mono": "\"JetBrains Mono\", monospace",
             "font-body": "var(--font-sans)",
             "spacing": "0.25rem",
+            "button-edge": "0px",
             "tracking-normal": "0em",
             "radius": "0.75rem",
             "shadow-blur": "2px",
