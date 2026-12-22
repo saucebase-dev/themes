@@ -116,5 +116,12 @@ describe.each(themes.map((theme) => [theme.name, theme] as const))(
         it('names a heading font', () => {
             expect(theme.cssVars.theme['font-heading']).toBeTruthy();
         });
+
+        // Left out, a theme keeps the edge of the one baked into the app's stylesheet.
+        it('says whether its buttons stand on an edge', () => {
+            expect(theme.cssVars.theme['button-edge']).toBe(
+                theme.name === 'default' ? '3px' : '0px',
+            );
+        });
     },
 );

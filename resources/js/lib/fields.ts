@@ -298,6 +298,15 @@ export const themeFields = (
             props: { min: 0.15, max: 0.35, step: 0.005, unit: 'rem' },
             group: SHAPE_GROUP,
         },
+        {
+            // Solid and outline buttons stand on an edge this high (resources/css/app.css).
+            key: 'button-edge',
+            label: trans('Button edge'),
+            type: 'unit',
+            vars: ['--button-edge'],
+            props: { min: 0, max: 6, step: 1, unit: 'px' },
+            group: SHAPE_GROUP,
+        },
 
         // ── Shadow ─────────────────────────────────────────────────────────────────
         {

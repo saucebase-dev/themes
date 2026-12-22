@@ -82,7 +82,7 @@ Three sections per theme:
   "cssVars": {
     "theme": {
       /* Mode-agnostic / structural:
-         font-sans, font-serif, font-mono, spacing, tracking-normal
+         font-sans, font-serif, font-mono, spacing, tracking-normal, button-edge
          radius + computed scale: radius-sm … radius-4xl
          tracking scale: tracking-tighter … tracking-widest
          shadow geometry: shadow-blur, shadow-spread, shadow-offset-x, shadow-offset-y
@@ -107,6 +107,7 @@ frontend. The frontend `Theme` object always has all vars in both `.light` and `
 | Var | Section | Reason |
 |-----|---------|--------|
 | `font-*`, `spacing` | `theme` | Never mode-specific |
+| `button-edge` | `theme` | Structural: the edge solid and outline buttons stand on, drawn by `resources/css/app.css` on shadcn's `data-slot`/`data-variant` (a Vue button with no variant has no `data-variant`); `0px` is shadcn-flat; a theme left without it keeps the edge already in the stylesheet, so state it |
 | `radius` + `radius-sm … radius-4xl` | `theme` | Structural; scale computed by JS and stored |
 | `tracking-normal` + `tracking-tighter … tracking-widest` | `theme` | Structural; scale computed by JS |
 | `shadow-blur/spread/offset-x/offset-y` | `theme` | Structural — same in light/dark |
