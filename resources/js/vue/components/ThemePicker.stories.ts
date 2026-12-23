@@ -1,6 +1,6 @@
 import preview from '@/.storybook/preview';
 import { expect, fn, screen, waitFor } from 'storybook/test';
-import { ref } from 'vue';
+import { ref, watch } from 'vue';
 import ThemePicker from './ThemePicker.vue';
 
 const theme = (
@@ -49,7 +49,15 @@ const meta = preview.meta({
     // Its own value, so the button shows the theme picked.
     render: (args) => ({
         components: { ThemePicker },
-        setup: () => ({ args, value: ref(args.modelValue) }),
+        setup: () => {
+            const value = ref(args.modelValue);
+            watch(
+                () => args.modelValue,
+                (next) => (value.value = next),
+            );
+
+            return { args, value };
+        },
         template: '<ThemePicker v-bind="args" v-model="value" />',
     }),
 });

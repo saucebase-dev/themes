@@ -1,6 +1,6 @@
 import preview from '@/.storybook/preview';
 import { TooltipProvider } from '@/components/ui/tooltip';
-import { type ComponentProps, useState } from 'react';
+import { type ComponentProps, useEffect, useState } from 'react';
 import { expect } from 'storybook/test';
 import LinkToggle from './LinkToggle';
 
@@ -30,6 +30,7 @@ const meta = preview.meta({
     // Its own value, so a click shows the next state.
     render: function Render(args) {
         const [value, setValue] = useState(args.value);
+        useEffect(() => setValue(args.value), [args.value]);
 
         return <LinkToggle {...args} value={value} onChange={setValue} />;
     },

@@ -1,5 +1,5 @@
 import preview from '@/.storybook/preview';
-import { type ComponentProps, useState } from 'react';
+import { type ComponentProps, useEffect, useState } from 'react';
 import { expect, waitFor } from 'storybook/test';
 import SliderInput from './SliderInput';
 
@@ -29,6 +29,7 @@ const meta = preview.meta({
     // Its own value, so the slider and the field can be moved.
     render: function Render(args) {
         const [value, setValue] = useState(args.value);
+        useEffect(() => setValue(args.value), [args.value]);
 
         return <SliderInput {...args} value={value} onChange={setValue} />;
     },

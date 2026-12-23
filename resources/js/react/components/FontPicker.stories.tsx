@@ -1,5 +1,5 @@
 import preview from '@/.storybook/preview';
-import { type ComponentProps, useState } from 'react';
+import { type ComponentProps, useEffect, useState } from 'react';
 import { expect, screen, waitFor } from 'storybook/test';
 import FontPicker from './FontPicker';
 
@@ -44,6 +44,7 @@ const meta = preview.meta({
     // Its own value, so the button shows the font picked.
     render: function Render(args) {
         const [value, setValue] = useState(args.value);
+        useEffect(() => setValue(args.value), [args.value]);
 
         return <FontPicker {...args} value={value} onChange={setValue} />;
     },

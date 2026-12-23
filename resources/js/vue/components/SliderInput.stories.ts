@@ -1,6 +1,6 @@
 import preview from '@/.storybook/preview';
 import { expect, waitFor } from 'storybook/test';
-import { ref } from 'vue';
+import { ref, watch } from 'vue';
 import SliderInput from './SliderInput.vue';
 
 /**
@@ -22,7 +22,15 @@ const meta = preview.meta({
     // Its own value, so the slider and the field can be moved.
     render: (args) => ({
         components: { SliderInput },
-        setup: () => ({ args, value: ref(args.modelValue) }),
+        setup: () => {
+            const value = ref(args.modelValue);
+            watch(
+                () => args.modelValue,
+                (next) => (value.value = next),
+            );
+
+            return { args, value };
+        },
         template: '<SliderInput v-bind="args" v-model="value" />',
     }),
 });

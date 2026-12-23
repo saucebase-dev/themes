@@ -1,7 +1,7 @@
 import preview from '@/.storybook/preview';
 import { Button } from '@/components/ui/button';
 import { expect, screen, waitFor } from 'storybook/test';
-import { ref } from 'vue';
+import { ref, watch } from 'vue';
 import ColorPickerPopover from './ColorPickerPopover.vue';
 
 /**
@@ -19,7 +19,15 @@ const meta = preview.meta({
     // Its own value, so the button shows the colour picked.
     render: (args) => ({
         components: { Button, ColorPickerPopover },
-        setup: () => ({ value: ref(args.modelValue) }),
+        setup: () => {
+            const value = ref(args.modelValue);
+            watch(
+                () => args.modelValue,
+                (next) => (value.value = next),
+            );
+
+            return { value };
+        },
         template: `
             <ColorPickerPopover v-model="value">
                 <Button variant="outline">

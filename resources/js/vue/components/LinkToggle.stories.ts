@@ -1,7 +1,7 @@
 import preview from '@/.storybook/preview';
 import { TooltipProvider } from '@/components/ui/tooltip';
 import { expect } from 'storybook/test';
-import { ref } from 'vue';
+import { ref, watch } from 'vue';
 import LinkToggle from './LinkToggle.vue';
 
 /**
@@ -28,7 +28,15 @@ const meta = preview.meta({
     // Its own value, so a click shows the next state.
     render: (args) => ({
         components: { LinkToggle },
-        setup: () => ({ args, value: ref(args.modelValue) }),
+        setup: () => {
+            const value = ref(args.modelValue);
+            watch(
+                () => args.modelValue,
+                (next) => (value.value = next),
+            );
+
+            return { args, value };
+        },
         template: '<LinkToggle v-bind="args" v-model="value" />',
     }),
 });

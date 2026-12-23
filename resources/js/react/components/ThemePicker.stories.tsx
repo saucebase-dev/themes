@@ -1,5 +1,5 @@
 import preview from '@/.storybook/preview';
-import { type ComponentProps, useState } from 'react';
+import { type ComponentProps, useEffect, useState } from 'react';
 import { expect, fn, screen, waitFor } from 'storybook/test';
 import type { Theme } from '../../types';
 import ThemePicker from './ThemePicker';
@@ -57,6 +57,7 @@ const meta = preview.meta({
     // Its own value, so the button shows the theme picked.
     render: function Render(args) {
         const [value, setValue] = useState(args.value);
+        useEffect(() => setValue(args.value), [args.value]);
 
         return (
             <ThemePicker
