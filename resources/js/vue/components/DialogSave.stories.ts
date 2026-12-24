@@ -1,7 +1,7 @@
 import preview from '@/.storybook/preview';
 import { Button } from '@/components/ui/button';
 import { expect, fn, screen, waitFor } from 'storybook/test';
-import { ref } from 'vue';
+import { ref, watch } from 'vue';
 import DialogSave from './DialogSave.vue';
 
 /**
@@ -15,7 +15,15 @@ const meta = preview.meta({
     // A button opens it, as the theme panel's does.
     render: (args) => ({
         components: { Button, DialogSave },
-        setup: () => ({ args, open: ref(args.modelValue ?? false) }),
+        setup: () => {
+            const open = ref(args.modelValue ?? false);
+            watch(
+                () => args.modelValue,
+                (next) => (open.value = next ?? false),
+            );
+
+            return { args, open };
+        },
         template: `
             <Button variant="outline" @click="open = true">Save as…</Button>
             <DialogSave v-bind="args" v-model="open" />`,

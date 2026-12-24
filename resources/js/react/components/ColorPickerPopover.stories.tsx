@@ -1,6 +1,6 @@
 import preview from '@/.storybook/preview';
 import { Button } from '@/components/ui/button';
-import { type ComponentProps, useState } from 'react';
+import { type ComponentProps, useEffect, useState } from 'react';
 import { expect, screen, waitFor } from 'storybook/test';
 import ColorPickerPopover from './ColorPickerPopover';
 
@@ -20,6 +20,7 @@ const meta = preview.meta({
     // Its own value, so the button shows the colour picked.
     render: function Render(args) {
         const [value, setValue] = useState(args.value);
+        useEffect(() => setValue(args.value), [args.value]);
 
         return (
             <ColorPickerPopover value={value} onChange={setValue}>

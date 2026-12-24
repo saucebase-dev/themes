@@ -1,6 +1,6 @@
 import preview from '@/.storybook/preview';
 import { Button } from '@/components/ui/button';
-import { type ComponentProps, useState } from 'react';
+import { type ComponentProps, useEffect, useState } from 'react';
 import { expect, screen, waitFor } from 'storybook/test';
 import DialogCommand from './DialogCommand';
 
@@ -15,6 +15,7 @@ const meta = preview.meta({
     // A button opens it, as the theme panel's does.
     render: function Render(args) {
         const [open, setOpen] = useState(args.open);
+        useEffect(() => setOpen(args.open), [args.open]);
 
         return (
             <>

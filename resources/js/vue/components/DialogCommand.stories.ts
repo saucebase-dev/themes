@@ -1,7 +1,7 @@
 import preview from '@/.storybook/preview';
 import { Button } from '@/components/ui/button';
 import { expect, screen, waitFor } from 'storybook/test';
-import { ref } from 'vue';
+import { ref, watch } from 'vue';
 import DialogCommand from './DialogCommand.vue';
 
 /** The command that applies a theme to the project, to copy. */
@@ -12,7 +12,15 @@ const meta = preview.meta({
     // A button opens it, as the theme panel's does.
     render: (args) => ({
         components: { Button, DialogCommand },
-        setup: () => ({ args, open: ref(args.modelValue ?? false) }),
+        setup: () => {
+            const open = ref(args.modelValue ?? false);
+            watch(
+                () => args.modelValue,
+                (next) => (open.value = next ?? false),
+            );
+
+            return { args, open };
+        },
         template: `
             <Button variant="outline" @click="open = true">How to use this theme</Button>
             <DialogCommand v-bind="args" v-model="open" />`,

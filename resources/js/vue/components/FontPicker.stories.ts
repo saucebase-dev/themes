@@ -1,6 +1,6 @@
 import preview from '@/.storybook/preview';
 import { expect, screen, waitFor } from 'storybook/test';
-import { ref } from 'vue';
+import { ref, watch } from 'vue';
 import FontPicker from './FontPicker.vue';
 
 const fonts = [
@@ -37,7 +37,15 @@ const meta = preview.meta({
     // Its own value, so the button shows the font picked.
     render: (args) => ({
         components: { FontPicker },
-        setup: () => ({ args, value: ref(args.modelValue) }),
+        setup: () => {
+            const value = ref(args.modelValue);
+            watch(
+                () => args.modelValue,
+                (next) => (value.value = next),
+            );
+
+            return { args, value };
+        },
         template: '<FontPicker v-bind="args" v-model="value" />',
     }),
 });
